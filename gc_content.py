@@ -41,13 +41,18 @@ def at_content(seq):
 
 
 def main():
+    sum2 = 0
     if len(sys.argv) != 2:
         print(__doc__)
         sys.exit(1)
     for name, seq in read_fasta(sys.argv[1]):
-        print(f"{name}\tGC = {100 * gc_content(seq):.1f}%")
-        print(f"{name}\tAT = {100 * at_content(seq):.1f}%")
+        sum2.append(100 * gc_content(seq))
+        print(f"{name}\tGC = {100 * gc_content(seq)}%")
+        print(f"{name}\tAT = {100 * at_content(seq)}%")
         print(len(seq))
+    mean = sum(sum2) / length(sum2)
+    print(f"The mean GC content is {mean} across all sequences")
+        
 
 
 if __name__ == "__main__":
